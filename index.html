@@ -10,7 +10,7 @@
     color-scheme: dark;
     --bg: #080b11; --surface: #12151c; --surface-2: #161a22;
     --ink: #ffffff; --muted: #8b94a4; --line: #1c212c; --line-strong: #2a3140;
-    --nfl: #479580; --nba: #d6843b; --surv: #437fb5; --health: #8f7ad6;
+    --nfl: #479580; --nba: #d6843b; --cbb: #437fb5; --cfb: #c58b2b; --live: #b9443b; --health: #8f7ad6;
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink);
@@ -27,6 +27,8 @@
   .links a { padding: 7px 14px; border-radius: 7px; font-weight: 600; font-size: 13.5px; text-decoration: none;
              color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-strong); }
   .links a.go { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .links a.go.live { background: var(--live); color: var(--ink); border-color: var(--live); }
+  .sitenav { margin: 0 0 20px; }
   .links a:hover { border-color: var(--ink); }
   .links a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 </style>
@@ -35,27 +37,45 @@
 <div class="shell">
   <h1>JonBoyBeats</h1>
   <p class="sub">Boards and books.</p>
+  <nav id="sitenav" data-sport="" data-page="home"></nav><script src="/br_rankings/sitenav.js"></script>
   <div class="cards">
     <section class="card" style="--c: var(--nfl)">
       <h2>NFL</h2>
-      <p>Underdog Battle Royale board: live ADP, ETR and college projections, Workload score, sync and export.</p>
+      <p>Underdog Battle Royale board: live ADP, ETR and college projections, Workload score, sync and export. The survivor book: this week's picks across every contest.</p>
       <div class="links">
-        <a class="go" href="/br_rankings/">Board</a>
+        <a class="go" href="/br_rankings/?league=nfl">Board</a>
         <a href="/br_rankings/analysis.html">Analysis</a>
+        <a href="/survivor/">Survivor</a>
       </div>
     </section>
     <section class="card" style="--c: var(--nba)">
       <h2>NBA</h2>
-      <p>Daily Underdog board: morning Proj before ETR, ETR in the afternoon, Ceil and Flr tiebreaks, who's out, and the day's write-ups.</p>
+      <p>Daily Underdog board: morning Proj before ETR, ETR in the afternoon, the Tiers and Swaps buttons, who's out, and the day's write-ups. Results: how the boards and lineups have done.</p>
       <div class="links">
         <a class="go" href="/br_rankings/nba.html">Board</a>
+        <a href="/br_rankings/nba_results.html">Results</a>
       </div>
     </section>
-    <section class="card" style="--c: var(--surv)">
-      <h2>Survivor</h2>
-      <p>The survivor book: this week's picks across every contest.</p>
+    <section class="card" style="--c: var(--cbb)">
+      <h2>CBB</h2>
+      <p>College basketball board on our own projections, and the DraftKings builds.</p>
       <div class="links">
-        <a class="go" href="/survivor/">Book</a>
+        <a class="go" href="/br_rankings/cbb.html">Board</a>
+        <a href="/br_rankings/dk.html">DK</a>
+      </div>
+    </section>
+    <section class="card" style="--c: var(--cfb)">
+      <h2>CFB</h2>
+      <p>College football slates on the football board.</p>
+      <div class="links">
+        <a class="go" href="/br_rankings/?league=cfb">Board</a>
+      </div>
+    </section>
+    <section class="card" style="--c: var(--live)">
+      <h2>Live</h2>
+      <p>Tonight's NBA and college slates as they play: your lineups, the leaderboard and who's left.</p>
+      <div class="links">
+        <a class="go live" href="/br_rankings/nba_live.html">Live</a>
       </div>
     </section>
     <section class="card" style="--c: var(--health)">
